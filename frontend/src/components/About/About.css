@@ -1,0 +1,138 @@
+.brand-story {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.brand-story__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.brand-story__heading {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--color-accent-warm);
+  margin-bottom: 6rem;
+  max-width: 18ch;
+}
+
+.heading-line-wrap {
+  display: block;
+  overflow: hidden;
+}
+
+.heading-line-inner {
+  display: block;
+}
+
+/* Asymmetric Editorial Grid */
+.brand-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 8rem;
+  align-items: start;
+}
+
+.brand-story__narrative {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.narrative-lead {
+  font-size: clamp(1.35rem, 2.2vw, 2.1rem);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.narrative-body {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+  max-width: 480px;
+}
+
+/* Premium Asymmetric Diptych */
+.brand-story__diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  position: relative;
+  padding-bottom: 4rem;
+}
+
+.brand-story__diptych-item {
+  overflow: hidden;
+  position: relative;
+  background: var(--color-bg-cream);
+  transition: transform 1.5s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.brand-story__diptych-item--left {
+  align-self: start;
+}
+
+.brand-story__diptych-item--right {
+  align-self: start;
+  transform: translateY(4rem);
+}
+
+.brand-story__diptych-img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+  filter: sepia(15%) contrast(1.02) saturate(0.95);
+  transition: transform 1.5s var(--ease-out-expo), filter 1.5s var(--ease-out-expo);
+  will-change: transform, filter;
+}
+
+/* Drifting Parallax Interaction on Hover */
+.brand-story__diptych:hover .brand-story__diptych-item--left {
+  transform: translateY(-10px);
+}
+
+.brand-story__diptych:hover .brand-story__diptych-item--right {
+  transform: translateY(4.6rem);
+}
+
+.brand-story__diptych-item:hover .brand-story__diptych-img {
+  transform: scale(1.05);
+  filter: sepia(0%) contrast(1) saturate(1.05);
+}
+
+@media (max-width: 992px) {
+  .brand-story__grid {
+    grid-template-columns: 1fr;
+    gap: 6rem;
+  }
+
+  .brand-story__diptych {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-story__heading {
+    margin-bottom: 4rem;
+  }
+  
+  .narrative-lead {
+    font-size: 1.35rem;
+  }
+
+  .brand-story__diptych-item--right {
+    transform: translateY(2rem);
+  }
+}

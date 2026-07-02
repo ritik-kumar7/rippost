@@ -1,0 +1,150 @@
+.cta {
+  padding: var(--space-4xl) 0;
+  background: var(--color-bg-cream);
+  overflow: hidden;
+  position: relative;
+}
+
+.cta__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cta__label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 1.5rem;
+}
+
+.cta__heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
+}
+
+.cta__heading em {
+  font-style: italic;
+  color: var(--color-accent-warm);
+}
+
+.cta__desc {
+  max-width: 500px;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.cta__actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta__btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 2.5rem;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--color-text-inverse);
+  background: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  letter-spacing: 0.01em;
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta__btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent-warm);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out-expo);
+  border-radius: inherit;
+}
+
+.cta__btn-primary:hover::before {
+  transform: scaleX(1);
+}
+
+.cta__btn-primary span,
+.cta__btn-primary svg {
+  position: relative;
+  z-index: 1;
+}
+
+.cta__btn-secondary {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 0.2rem;
+  transition: all var(--transition-fast);
+}
+
+.cta__btn-secondary:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.cta__note {
+  margin-top: 1.5rem;
+  font-size: 0.78rem;
+  color: var(--color-text-tertiary);
+}
+
+/* Decorative circles */
+.cta__decor {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.cta__decor--1 {
+  width: 500px;
+  height: 500px;
+  top: -200px;
+  right: -200px;
+}
+
+.cta__decor--2 {
+  width: 300px;
+  height: 300px;
+  bottom: -100px;
+  left: -100px;
+}
+
+@media (max-width: 768px) {
+  .cta__actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .cta__btn-primary {
+    justify-content: center;
+    width: 100%;
+  }
+}
